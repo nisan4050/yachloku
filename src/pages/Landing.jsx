@@ -24,15 +24,15 @@ export default function Landing() {
         className="mx-auto flex max-w-6xl items-center justify-between px-4 py-6 sm:px-6"
         style={{ paddingTop: 'calc(1.5rem + env(safe-area-inset-top))' }}
       >
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2">
           <span className="text-2xl">🧳</span>
           <span className="text-lg font-bold text-primary">{t('appName')}</span>
         </div>
-        <div className="flex gap-2">
-          <Button variant="ghost" asChild>
+        <div className="flex shrink-0 gap-1 sm:gap-2">
+          <Button variant="ghost" asChild className="px-3 sm:px-5">
             <Link to="/login">{t('login')}</Link>
           </Button>
-          <Button asChild>
+          <Button asChild className="px-3 sm:px-5">
             <Link to="/signup">{t('signup')}</Link>
           </Button>
         </div>

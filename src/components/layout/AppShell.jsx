@@ -74,6 +74,22 @@ export function AppShell({ children }) {
             <span className="text-lg font-bold text-primary">{t('appName')}</span>
           </Link>
 
+          {/* Desktop / tablet-landscape: navigation lives in the top bar */}
+          <nav className="hidden flex-1 items-center gap-1 px-6 md:flex">
+            {NAV_ITEMS.map(({ to, icon: Icon, key }) => (
+              <Link
+                key={to}
+                to={to}
+                className={`flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
+                  location.pathname === to ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                }`}
+              >
+                <Icon className="h-4 w-4" />
+                {t(key)}
+              </Link>
+            ))}
+          </nav>
+
           <div className="flex items-center gap-1.5">
             <Button
               variant="ghost"
@@ -112,14 +128,15 @@ export function AppShell({ children }) {
       </header>
 
       <main
-        className="mx-auto max-w-6xl flex-1 px-4 py-6 sm:px-6"
-        style={{ paddingBottom: keyboardVisible ? '1.5rem' : 'calc(5rem + env(safe-area-inset-bottom) + 1.25rem)' }}
+        className={`mx-auto max-w-6xl flex-1 px-4 pt-6 sm:px-6 md:pb-10 ${
+          keyboardVisible ? 'pb-6' : 'pb-[calc(6.25rem+env(safe-area-inset-bottom))]'
+        }`}
       >
         {children}
       </main>
 
       <nav
-        className={`fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/80 backdrop-blur transition-transform ${
+        className={`fixed inset-x-0 bottom-0 z-40 border-t md:hidden border-border bg-background/80 backdrop-blur transition-transform ${
           keyboardVisible ? 'translate-y-full' : 'translate-y-0'
         }`}
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}

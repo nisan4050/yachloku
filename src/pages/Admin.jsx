@@ -43,10 +43,10 @@ export default function Admin() {
         [he ? 'פעילים ב-7 ימים' : 'Active (7d)', totals.active_7d],
         [he ? 'פעילים ב-30 יום' : 'Active (30d)', totals.active_30d],
         [he ? 'חדשים ב-7 ימים' : 'New (7d)', totals.new_7d],
-        [he ? 'טיולים' : 'Trips', `${totals.events} (${totals.active_events} ${he ? 'פעילים' : 'active'})`],
+        [he ? 'טיולים' : 'Trips', totals.events, `${totals.active_events} ${he ? 'פעילים' : 'active'}`],
         [he ? 'הוצאות' : 'Expenses', totals.expenses],
         [he ? 'הודעות' : 'Messages', totals.messages],
-        [he ? 'קבצים' : 'Files', `${totals.storage_files} · ${formatBytes(totals.storage_bytes)}`],
+        [he ? 'קבצים' : 'Files', totals.storage_files, formatBytes(totals.storage_bytes)],
         [he ? 'הערות' : 'Feedback', totals.feedback],
       ]
     : [];
@@ -75,11 +75,12 @@ export default function Admin() {
 
       {totals && (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {stats.map(([label, value]) => (
+          {stats.map(([label, value, sub]) => (
             <Card key={label}>
               <CardContent className="flex flex-col gap-1 p-4">
                 <span className="text-xs text-muted-foreground">{label}</span>
-                <span className="text-xl font-bold text-foreground">{value}</span>
+                <span className="truncate text-xl font-bold text-foreground">{value}</span>
+                {sub && <span dir="auto" className="truncate text-xs text-muted-foreground">{sub}</span>}
               </CardContent>
             </Card>
           ))}

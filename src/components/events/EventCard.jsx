@@ -16,16 +16,16 @@ export function EventCard({ event }) {
   const isActive = event.status === 'active';
 
   return (
-    <Link to={`/events/${event.id}`}>
+    <Link to={`/events/${event.id}`} className="block min-w-0">
       <Card className={`transition-transform hover:-translate-y-0.5 hover:shadow-md ${!isActive ? 'opacity-60 grayscale-[0.4]' : ''}`}>
-        <CardContent className="flex items-center gap-4 p-5">
+        <CardContent className="flex items-center gap-3 p-4 sm:gap-4 sm:p-5">
           <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-3xl">
             {event.icon || '🧳'}
           </div>
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2">
-              <h3 className="truncate font-semibold text-card-foreground">{event.title}</h3>
-              <Badge variant={STATUS_VARIANT[event.status]}>{STATUS_LABEL[event.status]?.[lang]}</Badge>
+            <div className="flex min-w-0 items-center gap-2">
+              <h3 className="min-w-0 truncate font-semibold text-card-foreground">{event.title}</h3>
+              <Badge variant={STATUS_VARIANT[event.status]} className="shrink-0">{STATUS_LABEL[event.status]?.[lang]}</Badge>
             </div>
             {event.description && <p className="mt-0.5 truncate text-sm text-muted-foreground">{event.description}</p>}
             <div className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">

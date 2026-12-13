@@ -91,7 +91,35 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    /* Long words / URLs wrap inside their box instead of pushing out of it */
+    overflow-wrap: break-word;
   }
+
+  /* Never let the page scroll sideways on any screen */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  /* Media never wider than its container */
+  img,
+  video,
+  canvas,
+  svg {
+    max-width: 100%;
+  }
+}
+
+/* Truncated text must be allowed to shrink inside flex/grid rows,
+   otherwise it widens its parent instead of showing "…" */
+.truncate,
+[class*='line-clamp-'] {
+  min-width: 0;
+}
+
+/* Grid cells default to min-width:auto and grow with long content */
+.grid > * {
+  min-width: 0;
 }
 
 /* Long-press on cut-off text shows the full text (see LongPressReveal) — don't start text selection / native menu */

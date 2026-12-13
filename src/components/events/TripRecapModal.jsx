@@ -121,11 +121,11 @@ export function TripRecapModal({ event, expenses, triggerClassName }) {
           <div className="grid grid-cols-2 gap-2">
             <div className="min-w-0 rounded-2xl bg-white/15 p-3 text-center backdrop-blur">
               <p className="text-xs opacity-80">{lang === 'he' ? 'סה״כ הוצאות' : 'Total spent'}</p>
-              <p className="text-xl font-extrabold">{formatCurrency(total)}</p>
+              <p className="whitespace-nowrap text-base font-extrabold min-[400px]:text-lg sm:text-xl">{formatCurrency(total)}</p>
             </div>
             <div className="min-w-0 rounded-2xl bg-white/15 p-3 text-center backdrop-blur">
               <p className="text-xs opacity-80">{lang === 'he' ? 'ממוצע לאדם' : 'Average per person'}</p>
-              <p className="text-xl font-extrabold">{formatCurrency(average)}</p>
+              <p className="whitespace-nowrap text-base font-extrabold min-[400px]:text-lg sm:text-xl">{formatCurrency(average)}</p>
             </div>
           </div>
 
@@ -134,14 +134,14 @@ export function TripRecapModal({ event, expenses, triggerClassName }) {
               <div className="min-w-0 rounded-2xl bg-white/15 p-2.5 text-center backdrop-blur">
                 <p className="text-xs opacity-80">{lang === 'he' ? 'קטגוריה מובילה' : 'Top category'}</p>
                 <p className="truncate font-semibold">{topCategory.name}</p>
-                <p className="text-xs opacity-80">{formatCurrency(topCategory.value)}</p>
+                <p className="whitespace-nowrap text-xs opacity-80">{formatCurrency(topCategory.value)}</p>
               </div>
             )}
             {topPayer && (
               <div className="min-w-0 rounded-2xl bg-white/15 p-2.5 text-center backdrop-blur">
                 <p className="text-xs opacity-80">{lang === 'he' ? 'שילם/ה הכי הרבה' : 'Biggest spender'}</p>
                 <p className="truncate font-semibold">{topPayer.name}</p>
-                <p className="text-xs opacity-80">{formatCurrency(topPayer.value)}</p>
+                <p className="whitespace-nowrap text-xs opacity-80">{formatCurrency(topPayer.value)}</p>
               </div>
             )}
           </div>

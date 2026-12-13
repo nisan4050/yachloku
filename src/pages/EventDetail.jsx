@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Share2, Plus, Trash2, ArrowRight, ArrowLeft } from 'lucide-react';
+import { Share2, Plus, Trash2, ArrowRight, ArrowLeft, MoreVertical, Pencil } from 'lucide-react';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useAuth } from '@/lib/AuthContext';
 import { useLang } from '@/hooks/useLang';
 import { useEvent } from '@/hooks/useEvents';
@@ -46,6 +47,7 @@ export default function EventDetail() {
   }));
   const [fabModalOpen, setFabModalOpen] = useState(false);
   const [deleteEventOpen, setDeleteEventOpen] = useState(false);
+  const [editEventOpen, setEditEventOpen] = useState(false);
   const [editingExpense, setEditingExpense] = useState(null);
   const [filters, setFilters] = useState({ text: '', category: FILTER_ALL_CATEGORIES });
   const [activeTab, setActiveTab] = useState(deepLink.tab ?? 'expenses');
@@ -69,6 +71,7 @@ export default function EventDetail() {
   const deleteExpense = useDeleteExpense(eventId);
   const isManager = event?.manager_user_id === user.id;
   const canDeleteEvent = event && (event.created_by === user.id || event.manager_user_id === user.id);
+  const canEditEvent = event?.created_by === user.id;
   const isTripClosed = event?.status && event.status !== 'active';
 
   const hasMixedCurrencies = (expenses ?? []).some((e) => event && e.currency !== event.currency);
@@ -249,19 +252,34 @@ export default function EventDetail() {
             <h1 className="truncate text-xl font-bold text-foreground">{event.title}</h1>
             {event.description && <p className="truncate text-sm text-muted-foreground">{event.description}</p>}
           </div>
-          <div className="flex shrink-0 items-center gap-1">
-            <EditEventModal event={event} />
-            {canDeleteEvent && (
-              <button
-                type="button"
-                onClick={() => setDeleteEventOpen(true)}
-                aria-label={lang === 'he' ? 'מחיקת הטיול' : 'Delete trip'}
-                className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-destructive"
-              >
-                <Trash2 className="h-4 w-4" />
-              </button>
-            )}
-          </div>
+          {(canEditEvent || canDeleteEvent) && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  aria-label={lang === 'he' ? 'אפשרויות נוספות' : 'More options'}
+                  className="-me-2 shrink-0 rounded-full p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                >
+                  <MoreVertical className="h-5 w-5" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {canEditEvent && (
+                  <DropdownMenuItem onClick={() => setEditEventOpen(true)}>
+                    <Pencil className="h-4 w-4" />
+                    {lang === 'he' ? 'עריכת הטיול' : 'Edit trip'}
+                  </DropdownMenuItem>
+                )}
+                {canDeleteEvent && (
+                  <DropdownMenuItem onClick={() => setDeleteEventOpen(true)} className="text-destructive focus:text-destructive">
+                    <Trash2 className="h-4 w-4" />
+                    {lang === 'he' ? 'מחיקת הטיול' : 'Delete trip'}
+                  </DropdownMenuItem>
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+          {canEditEvent && <EditEventModal event={event} open={editEventOpen} onOpenChange={setEditEventOpen} hideTrigger />}
         </div>
 
         <div className="grid grid-cols-2 divide-x divide-border rounded-2xl border border-border bg-card py-3 rtl:divide-x-reverse">
@@ -313,7 +331,7 @@ export default function EventDetail() {
                 event={event}
                 userId={user.id}
                 trigger={
-                  <Button className="hidden sm:inline-flex">
+                  <Button className="hidden md:inline-flex">
                     <Plus className="h-4 w-4" />
                     {t('action_add_expense')}
                   </Button>
@@ -353,7 +371,7 @@ export default function EventDetail() {
             {hasMixedCurrencies && (
               <p className="rounded-xl bg-muted px-3 py-2 text-xs text-muted-foreground">
                 {lang === 'he'
-                  ? `יש הוצאות במטבעות שונים — הכל מומר ל-${event.currency} לפי שער עדכני לצורך החישוב.`
+                  ? `יש הוצאות במטבעות שונים — הכל מומר ל־${event.currency} לפי שער עדכני לצורך החישוב.`
                   : `Some expenses are in other currencies — everything is converted to ${event.currency} at today's rate for this calculation.`}
               </p>
             )}
@@ -412,8 +430,10 @@ export default function EventDetail() {
         </AnimatePresence>
       </Tabs>
 
-      {!isTripClosed && (
-        <Fab onClick={() => setFabModalOpen(true)} title={t('action_add_expense')}>
+      {/* Room so the floating + button never hides the last item */}
+      {!isTripClosed && (activeTab === 'expenses' || activeTab === 'balances') && <div aria-hidden className="h-16 md:hidden" />}
+      {!isTripClosed && (activeTab === 'expenses' || activeTab === 'balances') && (
+        <Fab className="md:hidden" onClick={() => setFabModalOpen(true)} title={t('action_add_expense')}>
           <Plus className="h-6 w-6" />
         </Fab>
       )}

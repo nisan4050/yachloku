@@ -54,7 +54,7 @@ export function NotificationBell() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="relative">
+        <Button variant="ghost" size="icon" className="relative" aria-label={lang === 'he' ? 'התראות' : 'Notifications'}>
           <Bell className="h-5 w-5" />
           {unreadCount > 0 && (
             <span className="absolute end-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-accent-foreground">
@@ -63,7 +63,7 @@ export function NotificationBell() {
           )}
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-80 max-h-96 overflow-y-auto">
+      <DropdownMenuContent align="end" className="max-h-[min(24rem,70vh)] w-[min(20rem,calc(100vw-1rem))] overflow-y-auto">
         <div className="flex items-center justify-between px-2 py-1.5">
           <span className="text-sm font-semibold">{lang === 'he' ? 'התראות' : 'Notifications'}</span>
           {unreadCount > 0 && (

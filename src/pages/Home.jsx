@@ -23,7 +23,8 @@ export default function Home() {
         <Button variant="outline" asChild className="min-w-0 px-3 sm:px-5">
           <Link to="/events/join">
             <KeyRound className="h-4 w-4 shrink-0" />
-            <span className="truncate">{t('action_join_event')}</span>
+            <span className="truncate min-[400px]:hidden">{t('action_join_short')}</span>
+            <span className="hidden truncate min-[400px]:inline">{t('action_join_event')}</span>
           </Link>
         </Button>
       </div>

@@ -16,11 +16,13 @@ import { AddFriendsDialog } from '@/components/events/AddFriendsDialog';
 
 const CURRENCIES = ['ILS', 'USD', 'EUR', 'GBP'];
 
-export function EditEventModal({ event }) {
+export function EditEventModal({ event, open: openProp, onOpenChange, hideTrigger = false }) {
   const { user } = useAuth();
   const { lang, t } = useLang();
   const updateEvent = useUpdateEvent(event.id);
-  const [open, setOpen] = useState(false);
+  const [openState, setOpenState] = useState(false);
+  const open = openProp ?? openState;
+  const setOpen = onOpenChange ?? setOpenState;
   const isCreator = event.created_by === user.id;
   const [title, setTitle] = useState(event.title);
   const [description, setDescription] = useState(event.description ?? '');
@@ -71,6 +73,7 @@ export function EditEventModal({ event }) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
+      {!hideTrigger && (
       <DialogTrigger asChild>
         <button
           type="button"
@@ -80,6 +83,7 @@ export function EditEventModal({ event }) {
           <Pencil className="h-4 w-4" />
         </button>
       </DialogTrigger>
+      )}
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{t('action_edit')}</DialogTitle>

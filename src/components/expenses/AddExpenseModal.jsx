@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { Loader2, Zap, Edit2 } from 'lucide-react';
+import { Loader2, Zap, Edit2, Camera } from 'lucide-react';
 import { useLang } from '@/hooks/useLang';
 import { CATEGORIES } from '@/lib/categories';
 import { computeSplitBetween } from '@/lib/settlementEngine';
@@ -322,8 +322,20 @@ export function AddExpenseModal({ event, userId, expense, trigger, open: control
               accept="image/*"
               capture="environment"
               onChange={handleReceiptChange}
-              className="text-sm text-muted-foreground file:me-3 file:rounded-full file:border-0 file:bg-muted file:px-3 file:py-1.5 file:text-sm"
+              className="sr-only"
+              id="receipt-input"
             />
+            <label
+              htmlFor="receipt-input"
+              className="inline-flex h-10 w-fit max-w-full cursor-pointer items-center gap-2 rounded-xl border border-input bg-background px-4 text-sm font-medium transition-colors hover:bg-muted"
+            >
+              <Camera className="h-4 w-4 shrink-0" />
+              <span className="truncate">
+                {receiptFile
+                  ? lang === 'he' ? 'החלפת תמונה' : 'Change photo'
+                  : lang === 'he' ? 'צילום / בחירת תמונה' : 'Take / choose photo'}
+              </span>
+            </label>
             {receiptFile && (
               <p className="text-xs text-muted-foreground">
                 {lang === 'he' ? `נבחר: ${receiptFile.name}` : `Selected: ${receiptFile.name}`}
