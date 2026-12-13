@@ -97,7 +97,7 @@ export function EditEventModal({ event, open: openProp, onOpenChange, hideTrigge
             <Label>{lang === 'he' ? 'תיאור' : 'Description'}</Label>
             <Textarea value={description} onChange={(e) => setDescription(e.target.value)} />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2">
             <div className="flex flex-col gap-1.5">
               <Label>{lang === 'he' ? 'מטבע' : 'Currency'}</Label>
               <Select value={currency} onValueChange={setCurrency}>

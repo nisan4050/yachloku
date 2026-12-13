@@ -354,7 +354,7 @@ export function AddExpenseModal({ event, userId, expense, trigger, open: control
             {descriptionError && <p className="text-xs text-destructive">{descriptionError}</p>}
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 sm:grid-cols-4">
             <div className="flex flex-col gap-1.5">
               <Label>{lang === 'he' ? 'סכום *' : 'Amount *'}</Label>
               <Input

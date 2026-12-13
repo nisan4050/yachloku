@@ -36,7 +36,7 @@ export const ChatMessageInput = forwardRef(({ value, onChange, onSubmit, classNa
       }}
       rows={1}
       className={cn(
-        'flex max-h-[4.5rem] min-h-11 w-full resize-none overflow-y-auto rounded-xl border border-input bg-background px-4 py-2.5 text-sm leading-normal shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
+        'flex max-h-[4.5rem] min-h-11 w-full resize-none overflow-y-auto rounded-xl border border-input bg-background px-4 py-2.5 text-sm leading-normal shadow-sm transition-colors placeholder:overflow-hidden placeholder:text-ellipsis placeholder:whitespace-nowrap placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
         className
       )}
       {...props}
