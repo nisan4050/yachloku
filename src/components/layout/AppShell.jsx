@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { NotificationBell } from '@/components/notifications/NotificationBell';
 import { CommandPalette } from '@/components/layout/CommandPalette';
+import { Logo } from '@/components/ui/logo';
 import { useKeyboardVisible } from '@/hooks/useKeyboardVisible';
 
 // "Create trip" isn't here — it's redundant with the prominent button already
@@ -70,7 +71,7 @@ export function AppShell({ children }) {
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link to="/home" className="flex items-center gap-2">
-            <span className="text-2xl">🧳</span>
+            <Logo />
             <span className="text-lg font-bold text-primary">{t('appName')}</span>
           </Link>
 

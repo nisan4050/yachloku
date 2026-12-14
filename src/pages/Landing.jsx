@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Users, Receipt, Split, MessageCircle } from 'lucide-react';
 import { useAuth } from '@/lib/AuthContext';
 import { useLang } from '@/hooks/useLang';
+import { Logo } from '@/components/ui/logo';
 import { Button } from '@/components/ui/button';
 
 const FEATURES = [
@@ -25,7 +26,7 @@ export default function Landing() {
         style={{ paddingTop: 'calc(1.5rem + env(safe-area-inset-top))' }}
       >
         <div className="flex min-w-0 items-center gap-2">
-          <span className="text-2xl">🧳</span>
+          <Logo />
           <span className="text-lg font-bold text-primary">{t('appName')}</span>
         </div>
         <div className="flex shrink-0 gap-1 sm:gap-2">

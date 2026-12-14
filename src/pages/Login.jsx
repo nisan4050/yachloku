@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { GoogleButton } from '@/components/auth/GoogleButton';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Logo } from '@/components/ui/logo';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function Login() {
@@ -38,7 +39,7 @@ export default function Login() {
     >
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
-          <div className="mx-auto mb-1 text-3xl">🧳</div>
+          <Logo className="mx-auto mb-1 h-14 w-14" />
           <CardTitle>{t('login')}</CardTitle>
           <CardDescription>{t('appName')} · {t('tagline')}</CardDescription>
         </CardHeader>

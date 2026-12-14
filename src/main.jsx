@@ -38,3 +38,6 @@ createRoot(document.getElementById('root')).render(
     </BrowserRouter>
   </StrictMode>
 );
+
+// Fade out the entrance animation from index.html once the first frame of the app is painted.
+requestAnimationFrame(() => requestAnimationFrame(() => window.__hideBoot?.()));

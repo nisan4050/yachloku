@@ -2,4 +2,8 @@
 <resources>
     <!-- Matches the primary brand color in src/index.css (hsl(157 68% 37%)) -->
     <color name="notification_color">#1E9F6D</color>
+    <color name="colorPrimary">#1E9E6E</color>
+    <color name="colorPrimaryDark">#17855C</color>
+    <color name="colorAccent">#F97316</color>
+    <color name="splash_background">#1E9E6E</color>
 </resources>

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Download as DownloadIcon, Smartphone, Share2 } from 'lucide-react';
 import { useLang } from '@/hooks/useLang';
 import { Button } from '@/components/ui/button';
+import { Logo } from '@/components/ui/logo';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 const APK_URL = 'https://github.com/nisan4050/yachloku/releases/latest/download/yachloku.apk';
@@ -34,7 +35,7 @@ export default function Download() {
       <div className="flex w-full max-w-md flex-col gap-4">
         <Card>
           <CardHeader className="text-center">
-            <div className="mx-auto mb-1 text-4xl">🧳</div>
+            <Logo className="mx-auto mb-1 h-16 w-16" />
             <CardTitle>{he ? 'האפליקציה של יחלוקו' : 'The Yachloku app'}</CardTitle>
             <CardDescription>{he ? 'להתקנה ישירה באנדרואיד, בלי חנות אפליקציות' : 'Direct install on Android, no app store'}</CardDescription>
           </CardHeader>
