@@ -5,5 +5,5 @@
     <color name="colorPrimary">#1E9E6E</color>
     <color name="colorPrimaryDark">#17855C</color>
     <color name="colorAccent">#F97316</color>
-    <color name="splash_background">#1E9E6E</color>
+    <color name="splash_background">#FFFFFF</color>
 </resources>

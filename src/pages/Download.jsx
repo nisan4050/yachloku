@@ -35,7 +35,7 @@ export default function Download() {
       <div className="flex w-full max-w-md flex-col gap-4">
         <Card>
           <CardHeader className="text-center">
-            <Logo className="mx-auto mb-1 h-16 w-16" />
+            <Logo className="mx-auto mb-2 h-28 w-28" />
             <CardTitle>{he ? 'האפליקציה של יחלוקו' : 'The Yachloku app'}</CardTitle>
             <CardDescription>{he ? 'להתקנה ישירה באנדרואיד, בלי חנות אפליקציות' : 'Direct install on Android, no app store'}</CardDescription>
           </CardHeader>

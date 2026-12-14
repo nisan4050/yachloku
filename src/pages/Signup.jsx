@@ -51,7 +51,7 @@ export default function Signup() {
     >
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
-          <Logo className="mx-auto mb-1 h-14 w-14" />
+          <Logo className="mx-auto mb-2 h-24 w-24" />
           <CardTitle>{t('signup')}</CardTitle>
           <CardDescription>{t('appName')} · {t('tagline')}</CardDescription>
         </CardHeader>
