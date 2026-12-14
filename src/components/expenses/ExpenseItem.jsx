@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useAnimation } from 'framer-motion';
-import { Trash2, Edit2, Receipt } from 'lucide-react';
+import { Trash2, Edit2 } from 'lucide-react';
 import { getCategory } from '@/lib/categories';
 import { formatDate } from '@/lib/dateUtils';
 import { convertToBase } from '@/lib/exchangeRates';
@@ -115,18 +115,6 @@ export function ExpenseItem({ expense, participantsById, onDelete, onEdit, canMa
             {formatDate(expense.date, lang)}
             {payerNames && ` · ${lang === 'he' ? 'שילם/ה' : 'paid by'} ${payerNames}`}
           </p>
-          {expense.receipt_url && (
-            <a
-              href={expense.receipt_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onPointerDownCapture={(e) => e.stopPropagation()}
-              className="mt-1.5 inline-flex items-center gap-1 rounded-lg bg-muted px-2 py-1 text-xs font-medium text-foreground hover:bg-muted/70"
-            >
-              <Receipt className="h-3.5 w-3.5" />
-              {lang === 'he' ? 'צפייה בקבלה' : 'View receipt'}
-            </a>
-          )}
         </div>
         <div className="shrink-0 text-end">
           <p className="font-semibold text-card-foreground">

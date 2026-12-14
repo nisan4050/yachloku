@@ -11,7 +11,7 @@ import { registerPollRoutes } from './polls.js';
 import { registerProfileRoutes } from './profile.js';
 import { registerAccountRoutes } from './account.js';
 import { registerChatRoutes } from './chat.js';
-import { registerUploadRoutes } from './uploads.js';
+import { registerUploadRoutes, backupAndRemoveVideosOnce } from './uploads.js';
 import { registerFeedbackRoutes } from './feedback.js';
 import { registerPasswordResetRoutes } from './passwordReset.js';
 import { registerAdminRoutes, trackActivity, isAdminEmail } from './admin.js';
@@ -30,7 +30,6 @@ pg.types.setTypeParser(1082, (v) => v);
 
 const pool = new pg.Pool({ connectionString: DATABASE_URL, ssl: { rejectUnauthorized: false } });
 await migrate(pool);
-// Video cleanup paused: videos are first backed up to Google Drive (see uploads.js).
 bindUserPool(pool);
 
 const app = express();
@@ -204,4 +203,8 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: 'internal error' });
 });
 
-app.listen(PORT, () => console.log(`yachloku-api listening on ${PORT}`));
+app.listen(PORT, () => {
+  console.log(`yachloku-api listening on ${PORT}`);
+  // Runs in the background so a slow Drive upload never delays the server start.
+  backupAndRemoveVideosOnce(pool);
+});

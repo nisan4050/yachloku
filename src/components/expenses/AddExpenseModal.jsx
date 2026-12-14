@@ -164,7 +164,11 @@ export function AddExpenseModal({ event, userId, expense, trigger, open: control
     const file = e.target.files?.[0];
     if (!file) return;
     setReceiptFile(file);
-    toast(lang === 'he' ? 'הקבלה תצורף להוצאה בשמירה' : 'The receipt will be attached when you save the expense');
+    toast(
+      lang === 'he'
+        ? 'הקבלה תצורף לאחר שמירת ההוצאה, ותופיע ב"צפייה בקבלות"'
+        : 'The receipt will attach once you save the expense, and will then show up in "Receipts"'
+    );
   };
 
   const handleAmountChange = (value) => {
@@ -311,12 +315,7 @@ export function AddExpenseModal({ event, userId, expense, trigger, open: control
           )}
 
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="receipt-input">{lang === 'he' ? 'צילום קבלה (לא חובה)' : 'Receipt photo (optional)'}</Label>
-            <p className="-mt-1 text-xs text-muted-foreground">
-              {lang === 'he'
-                ? 'מצרפים כאן צילום של הקבלה או החשבונית של ההוצאה.'
-                : 'Attach a photo of the receipt or invoice for this expense.'}
-            </p>
+            <Label>{lang === 'he' ? 'קבלה (לא חובה)' : 'Receipt (optional)'}</Label>
             <input
               ref={fileInputRef}
               type="file"
@@ -333,8 +332,8 @@ export function AddExpenseModal({ event, userId, expense, trigger, open: control
               <Camera className="h-4 w-4 shrink-0" />
               <span className="truncate">
                 {receiptFile
-                  ? lang === 'he' ? 'החלפת צילום הקבלה' : 'Change receipt photo'
-                  : lang === 'he' ? 'צילום / בחירת קבלה' : 'Take / choose receipt'}
+                  ? lang === 'he' ? 'החלפת תמונה' : 'Change photo'
+                  : lang === 'he' ? 'צילום / בחירת תמונה' : 'Take / choose photo'}
               </span>
             </label>
             {receiptFile && (

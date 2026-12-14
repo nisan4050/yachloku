@@ -25,6 +25,7 @@ import { SettlementCard } from '@/components/settlements/SettlementCard';
 import { EditEventModal } from '@/components/events/EditEventModal';
 import { DeleteEventDialog } from '@/components/events/DeleteEventDialog';
 import { GroupChat } from '@/components/events/GroupChat';
+import { ReceiptsGallery } from '@/components/events/ReceiptsGallery';
 import { PrivateChatsList } from '@/components/events/PrivateChatsList';
 import { TripRecapModal } from '@/components/events/TripRecapModal';
 
@@ -49,7 +50,7 @@ export default function EventDetail() {
   const [editEventOpen, setEditEventOpen] = useState(false);
   const [editingExpense, setEditingExpense] = useState(null);
   const [filters, setFilters] = useState({ text: '', category: FILTER_ALL_CATEGORIES });
-  const [activeTab, setActiveTab] = useState(deepLink.tab && deepLink.tab !== 'photos' ? deepLink.tab : 'expenses');
+  const [activeTab, setActiveTab] = useState(deepLink.tab === 'photos' ? 'receipts' : deepLink.tab ?? 'expenses');
   const { pendingIds, scheduleDelete } = usePendingDeletes();
 
   // Deep link from a notification tap — clear the query params once so
@@ -308,6 +309,7 @@ export default function EventDetail() {
             <TabsTrigger value="balances" className="px-3 sm:px-4">{lang === 'he' ? 'מי חייב למי' : 'Who owes'}</TabsTrigger>
             <TabsTrigger value="group-chat" className="px-3 sm:px-4">{lang === 'he' ? 'צ׳אט כללי' : 'Group chat'}</TabsTrigger>
             <TabsTrigger value="private-chat" className="px-3 sm:px-4">{lang === 'he' ? 'צ׳אט אישי' : 'Private chat'}</TabsTrigger>
+            <TabsTrigger value="receipts" className="px-3 sm:px-4">{lang === 'he' ? 'צפייה בקבלות' : 'Receipts'}</TabsTrigger>
           </TabsList>
         </div>
 
@@ -419,6 +421,10 @@ export default function EventDetail() {
 
         <TabsContent value="private-chat">
           <PrivateChatsList event={event} openWithParticipantId={deepLink.with} scrollToMessageId={deepLink.msg} />
+        </TabsContent>
+
+        <TabsContent value="receipts">
+          <ReceiptsGallery event={event} expenses={visibleExpenses} participantsById={participantsById} />
         </TabsContent>
         </motion.div>
         </AnimatePresence>

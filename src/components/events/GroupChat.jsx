@@ -407,6 +407,11 @@ export function GroupChat({ event, scrollToMessageId, scrollToPollId }) {
     if (!file) return;
     e.target.value = '';
 
+    if (!file.type.startsWith('image/')) {
+      toast.error(lang === 'he' ? 'אפשר לצרף רק תמונה של קבלה' : 'Only a receipt image can be attached');
+      return;
+    }
+
     if (file.size > 15 * 1024 * 1024) {
       toast.error(lang === 'he' ? 'הקובץ גדול מדי (מקסימום 15MB)' : 'File too large (max 15MB)');
       return;
@@ -783,7 +788,20 @@ export function GroupChat({ event, scrollToMessageId, scrollToPollId }) {
         )}
 
         <div className="flex items-center gap-2">
-          {/* File/photo/video attachments were removed on purpose: only expense receipts can be uploaded. */}
+          {/* Attachments are for receipts only: images, no videos or other files. */}
+          <input ref={fileInputRef} type="file" accept="image/*" onChange={handleFileSelect} className="hidden" />
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            className="shrink-0"
+            disabled={sending}
+            onClick={() => fileInputRef.current?.click()}
+            aria-label={lang === 'he' ? 'צירוף קבלה' : 'Attach receipt'}
+            title={lang === 'he' ? 'צירוף קבלה (תמונה)' : 'Attach receipt (image)'}
+          >
+            <Paperclip className="h-4 w-4" />
+          </Button>
           <Button
             type="button"
             variant="outline"
