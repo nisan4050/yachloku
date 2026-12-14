@@ -11,7 +11,7 @@ import { registerPollRoutes } from './polls.js';
 import { registerProfileRoutes } from './profile.js';
 import { registerAccountRoutes } from './account.js';
 import { registerChatRoutes } from './chat.js';
-import { registerUploadRoutes } from './uploads.js';
+import { registerUploadRoutes, removeUploadedVideosOnce } from './uploads.js';
 import { registerFeedbackRoutes } from './feedback.js';
 import { registerPasswordResetRoutes } from './passwordReset.js';
 import { registerAdminRoutes, trackActivity, isAdminEmail } from './admin.js';
@@ -30,6 +30,7 @@ pg.types.setTypeParser(1082, (v) => v);
 
 const pool = new pg.Pool({ connectionString: DATABASE_URL, ssl: { rejectUnauthorized: false } });
 await migrate(pool);
+await removeUploadedVideosOnce(pool);
 bindUserPool(pool);
 
 const app = express();

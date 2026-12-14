@@ -26,7 +26,6 @@ import { EditEventModal } from '@/components/events/EditEventModal';
 import { DeleteEventDialog } from '@/components/events/DeleteEventDialog';
 import { GroupChat } from '@/components/events/GroupChat';
 import { PrivateChatsList } from '@/components/events/PrivateChatsList';
-import { PhotosGallery } from '@/components/events/PhotosGallery';
 import { TripRecapModal } from '@/components/events/TripRecapModal';
 
 export default function EventDetail() {
@@ -50,7 +49,7 @@ export default function EventDetail() {
   const [editEventOpen, setEditEventOpen] = useState(false);
   const [editingExpense, setEditingExpense] = useState(null);
   const [filters, setFilters] = useState({ text: '', category: FILTER_ALL_CATEGORIES });
-  const [activeTab, setActiveTab] = useState(deepLink.tab ?? 'expenses');
+  const [activeTab, setActiveTab] = useState(deepLink.tab && deepLink.tab !== 'photos' ? deepLink.tab : 'expenses');
   const { pendingIds, scheduleDelete } = usePendingDeletes();
 
   // Deep link from a notification tap — clear the query params once so
@@ -309,7 +308,6 @@ export default function EventDetail() {
             <TabsTrigger value="balances" className="px-3 sm:px-4">{lang === 'he' ? 'מי חייב למי' : 'Who owes'}</TabsTrigger>
             <TabsTrigger value="group-chat" className="px-3 sm:px-4">{lang === 'he' ? 'צ׳אט כללי' : 'Group chat'}</TabsTrigger>
             <TabsTrigger value="private-chat" className="px-3 sm:px-4">{lang === 'he' ? 'צ׳אט אישי' : 'Private chat'}</TabsTrigger>
-            <TabsTrigger value="photos" className="px-3 sm:px-4">{lang === 'he' ? 'תמונות' : 'Photos'}</TabsTrigger>
           </TabsList>
         </div>
 
@@ -421,10 +419,6 @@ export default function EventDetail() {
 
         <TabsContent value="private-chat">
           <PrivateChatsList event={event} openWithParticipantId={deepLink.with} scrollToMessageId={deepLink.msg} />
-        </TabsContent>
-
-        <TabsContent value="photos">
-          <PhotosGallery event={event} />
         </TabsContent>
         </motion.div>
         </AnimatePresence>

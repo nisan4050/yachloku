@@ -706,18 +706,7 @@ export function PrivateChatThread({ event, otherParticipant, onBack, scrollToMes
         )}
 
         <div className="flex items-center gap-2">
-          <input ref={fileInputRef} type="file" onChange={handleFileSelect} className="hidden" />
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            className="shrink-0"
-            disabled={sending}
-            onClick={() => fileInputRef.current?.click()}
-            aria-label={lang === 'he' ? 'צרף קובץ' : 'Attach file'}
-          >
-            <Paperclip className="h-4 w-4" />
-          </Button>
+          {/* File/photo/video attachments were removed on purpose: only expense receipts can be uploaded. */}
           <Button
             type="button"
             variant="outline"

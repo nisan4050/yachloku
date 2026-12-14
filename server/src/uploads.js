@@ -35,6 +35,11 @@ export function registerUploadRoutes(app, pool, requireAuth) {
       const { bucket } = req.params;
       const match = FILE_RE.exec(String(req.query.path ?? ''));
       if (!match || !(EVENT_BUCKETS.has(bucket) || USER_BUCKETS.has(bucket))) return res.status(400).json({ error: 'invalid bucket or path' });
+      // Photo/video sharing was removed from the app: inside a trip only expense receipts may be uploaded.
+      if (bucket === 'event-photos' || bucket === 'chat-media') return res.status(403).json({ error: 'only receipts can be uploaded' });
+      if (bucket === 'receipts' && !/^(image\/|application\/pdf)/i.test(String(req.headers['content-type'] ?? ''))) {
+        return res.status(415).json({ error: 'a receipt must be an image' });
+      }
       const [, ownerId, fileName] = match;
 
       if (EVENT_BUCKETS.has(bucket)) {
@@ -79,4 +84,67 @@ export function registerUploadRoutes(app, pool, requireAuth) {
       if (err && !res.headersSent) res.status(404).end();
     });
   }));
+}
+
+// ---- one-time cleanup: remove every video users uploaded (chat attachments and trip photos) ----
+const VIDEO_URL_SQL = `'\\.(mp4|mov|webm|m4v|3gp|3g2|mkv|avi|mpe?g|ogv)([?#]|$)'`;
+const CLEANUP_KEY = 'remove-uploaded-videos-2026-12';
+
+async function deleteVideoFilesOnDisk() {
+  let removed = 0;
+  for (const bucket of ['chat-media', 'event-photos']) {
+    let owners = [];
+    try {
+      owners = await fs.readdir(bucketDir(bucket));
+    } catch {
+      continue;
+    }
+    for (const owner of owners) {
+      const dir = path.join(bucketDir(bucket), owner);
+      let files = [];
+      try {
+        files = await fs.readdir(dir);
+      } catch {
+        continue;
+      }
+      for (const f of files.filter((name) => name.endsWith('.type'))) {
+        const type = await fs.readFile(path.join(dir, f), 'utf8').catch(() => '');
+        if (!/^video\//i.test(type.trim())) continue;
+        await fs.rm(path.join(dir, f.slice(0, -'.type'.length)), { force: true }).catch(() => {});
+        await fs.rm(path.join(dir, f), { force: true }).catch(() => {});
+        removed++;
+      }
+    }
+  }
+  return removed;
+}
+
+export async function removeUploadedVideosOnce(pool) {
+  try {
+    await pool.query('create table if not exists app_maintenance (key text primary key, done_at timestamptz not null default now())');
+    const { rows } = await pool.query('select 1 from app_maintenance where key = $1', [CLEANUP_KEY]);
+    if (rows[0]) return;
+
+    const isVideoMsg = `media_url is not null and (coalesce(media_meta->>'type', '') ilike 'video/%' or media_url ~* ${VIDEO_URL_SQL})`;
+    const removedNote = "'🎬 הסרטון הוסר'";
+    const group = await pool.query(
+      `update group_messages set media_url = null, media_meta = null, content = coalesce(content, ${removedNote}) where ${isVideoMsg}`
+    );
+    const priv = await pool.query(
+      `update chat_messages set media_url = null, media_meta = null, content = coalesce(content, ${removedNote}) where ${isVideoMsg}`
+    );
+    const isVideoPhoto = `(p->>'type' = 'video' or coalesce(p->>'url', '') ~* ${VIDEO_URL_SQL})`;
+    const events = await pool.query(
+      `update events set photos = coalesce((select jsonb_agg(p) from jsonb_array_elements(photos) p where not ${isVideoPhoto}), '[]'::jsonb)
+       where exists (select 1 from jsonb_array_elements(photos) p where ${isVideoPhoto})`
+    );
+    const files = UPLOAD_DIR ? await deleteVideoFilesOnDisk() : 0;
+
+    await pool.query('insert into app_maintenance (key) values ($1) on conflict do nothing', [CLEANUP_KEY]);
+    console.log(
+      `removed uploaded videos: ${group.rowCount} group messages, ${priv.rowCount} private messages, ${events.rowCount} trip galleries, ${files} files`
+    );
+  } catch (err) {
+    console.error('video cleanup failed (will retry on next start):', err.message);
+  }
 }
