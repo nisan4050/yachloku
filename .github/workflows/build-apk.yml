@@ -72,30 +72,27 @@ jobs:
           files: yachloku.apk
           generate_release_notes: true
 
-      # Copies every build to the owner's Google Drive (folder "יחלוקו APK"):
+      # Copies every build to the owner's Google Drive (folder "יחלוקו APK") through the
+      # Apps Script in scripts/drive-upload.gs:
       #   yachloku-1.0.<run>.apk  — one file per version
       #   yachloku-latest.apk     — always the newest
-      # Needs the RCLONE_DRIVE_TOKEN secret (from `rclone authorize`); skipped when it is not set.
+      # Needs the DRIVE_UPLOAD_URL and DRIVE_UPLOAD_KEY secrets; skipped when they are not set.
       - name: Upload APK to Google Drive
+        continue-on-error: true
         env:
-          RCLONE_DRIVE_TOKEN: ${{ secrets.RCLONE_DRIVE_TOKEN }}
+          DRIVE_UPLOAD_URL: ${{ secrets.DRIVE_UPLOAD_URL }}
+          DRIVE_UPLOAD_KEY: ${{ secrets.DRIVE_UPLOAD_KEY }}
+          APK_NAME: yachloku-1.0.${{ github.run_number }}.apk
         run: |
-          if [ -z "$RCLONE_DRIVE_TOKEN" ]; then
-            echo "RCLONE_DRIVE_TOKEN is not set — skipping Google Drive upload"
+          if [ -z "$DRIVE_UPLOAD_URL" ] || [ -z "$DRIVE_UPLOAD_KEY" ]; then
+            echo "DRIVE_UPLOAD_URL / DRIVE_UPLOAD_KEY not set — skipping Google Drive upload"
             exit 0
           fi
-          curl -fsSL https://rclone.org/install.sh | sudo bash
-          mkdir -p ~/.config/rclone
-          {
-            echo "[gdrive]"
-            echo "type = drive"
-            echo "scope = drive.file"
-            echo "token = $RCLONE_DRIVE_TOKEN"
-          } > ~/.config/rclone/rclone.conf
-          VERSION="1.0.${{ github.run_number }}"
-          rclone copyto yachloku.apk "gdrive:יחלוקו APK/yachloku-$VERSION.apk"
-          rclone copyto yachloku.apk "gdrive:יחלוקו APK/yachloku-latest.apk"
-          echo "Uploaded yachloku-$VERSION.apk to Google Drive"
+          python3 -c "import base64,json,os; json.dump({'key': os.environ['DRIVE_UPLOAD_KEY'], 'name': os.environ['APK_NAME'], 'data': base64.b64encode(open('yachloku.apk','rb').read()).decode()}, open('drive-body.json','w'))"
+          RESPONSE=$(curl -sS -L --max-time 300 -H 'Content-Type: application/json' --data-binary @drive-body.json "$DRIVE_UPLOAD_URL")
+          rm -f drive-body.json
+          echo "Drive answered: $RESPONSE"
+          case "$RESPONSE" in ok*) ;; *) exit 1 ;; esac
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
