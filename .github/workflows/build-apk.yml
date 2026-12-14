@@ -72,6 +72,31 @@ jobs:
           files: yachloku.apk
           generate_release_notes: true
 
+      # Copies every build to the owner's Google Drive (folder "יחלוקו APK"):
+      #   yachloku-1.0.<run>.apk  — one file per version
+      #   yachloku-latest.apk     — always the newest
+      # Needs the RCLONE_DRIVE_TOKEN secret (from `rclone authorize`); skipped when it is not set.
+      - name: Upload APK to Google Drive
+        env:
+          RCLONE_DRIVE_TOKEN: ${{ secrets.RCLONE_DRIVE_TOKEN }}
+        run: |
+          if [ -z "$RCLONE_DRIVE_TOKEN" ]; then
+            echo "RCLONE_DRIVE_TOKEN is not set — skipping Google Drive upload"
+            exit 0
+          fi
+          curl -fsSL https://rclone.org/install.sh | sudo bash
+          mkdir -p ~/.config/rclone
+          {
+            echo "[gdrive]"
+            echo "type = drive"
+            echo "scope = drive.file"
+            echo "token = $RCLONE_DRIVE_TOKEN"
+          } > ~/.config/rclone/rclone.conf
+          VERSION="1.0.${{ github.run_number }}"
+          rclone copyto yachloku.apk "gdrive:יחלוקו APK/yachloku-$VERSION.apk"
+          rclone copyto yachloku.apk "gdrive:יחלוקו APK/yachloku-latest.apk"
+          echo "Uploaded yachloku-$VERSION.apk to Google Drive"
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
